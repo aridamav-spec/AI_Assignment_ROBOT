@@ -10,6 +10,9 @@ public class Boid : MonoBehaviour, IDamageable
 
     float flappingFrequency = 7.0f;
 
+    [SerializeField] GameObject DropPod;
+    [SerializeField] GameObject TacticalNuke;
+
     public void UpdateBoid()
     {
         transform.position += velocity * Time.deltaTime;
@@ -23,5 +26,10 @@ public class Boid : MonoBehaviour, IDamageable
     public void TakeDamage(float someDamage, Vector3 FromDirection = default, DamageSource aSource = DamageSource.Bullet)
     {
         Destroy(gameObject);
+
+        Vector3 spawnPos = transform.position;
+        spawnPos.y = 0; // make sure it hits the ground
+        GameObject pod = Instantiate(DropPod, spawnPos, Quaternion.identity);
+        pod.GetComponent<DropPod>().InitializeDropPod(TacticalNuke);
     }
 }

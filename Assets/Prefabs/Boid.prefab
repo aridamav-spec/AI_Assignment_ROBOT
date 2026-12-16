@@ -232,6 +232,8 @@ MonoBehaviour:
   wings:
   - {fileID: 1243895085545551983}
   - {fileID: 4482496430384797518}
+  DropPod: {fileID: 8801346174855251883, guid: ced382f55c1a7034ea1f800764d64cc0, type: 3}
+  TacticalNuke: {fileID: 6836935304525236761, guid: ad27b53d6f338c646be9a7e78eb0e8c2, type: 3}
 --- !u!135 &-954436488923907652
 SphereCollider:
   m_ObjectHideFlags: 0

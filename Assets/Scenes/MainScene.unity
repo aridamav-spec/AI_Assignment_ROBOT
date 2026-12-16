@@ -73712,8 +73712,8 @@ MonoBehaviour:
   DropPod: {fileID: 8801346174855251883, guid: ced382f55c1a7034ea1f800764d64cc0, type: 3}
   Enemies: []
   EnemyPrefab: {fileID: 8968501203925193114, guid: d45c3a1790a1ce74f8da009966bdbfa9, type: 3}
-  MaxEnemies: 10
-  EnemyTimer: 4
+  MaxEnemies: 1
+  EnemyTimer: 12
   MaxBoids: 50
   BoidTimer: 2
   birdController: {fileID: 751639453}
