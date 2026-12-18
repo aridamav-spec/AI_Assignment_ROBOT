@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using Unity.Hierarchy;
 using UnityEngine;
 using UnityEngine.AdaptivePerformance.Provider;
 using UnityEngine.Rendering;
@@ -148,12 +149,14 @@ public class EnemyBehavior : MonoBehaviour
 
         while (frontier.Count > 0)
         {
+            //dequeues the current frontier since it is now "visited" and changes the current to the dequeued grid
             Vector2Int current = frontier.Dequeue();
             if (current == goal)
             {
                 foundGoal = true;
                 break;
             }
+            //Then checks the neighbors of the new current except the "visited" ones
             List<Vector2Int> neighbors = controller.GetNeighbors(current);
             foreach (Vector2Int next in neighbors)
             {
@@ -163,6 +166,10 @@ public class EnemyBehavior : MonoBehaviour
                     cameFrom[next] = current;
                 }
             }
+            //the neighbors (The frontier) of the start is parented to start
+            //when the neighbors are visited they are removed from the frontier and added to the "cameFrom" aka the visited 
+            //the neighbors of the new current are parented to the new visited current
+
         }
         if (foundGoal)
         {
